@@ -1,0 +1,25 @@
+services:
+  agento-memento:
+    build: .
+    image: agento-memento:latest
+    ports:
+      - "8080:8080"
+    environment:
+      - AGENTO_MEMENTO_PROVIDER=${AGENTO_MEMENTO_PROVIDER:-heuristic}
+      - AGENTO_MEMENTO_MODEL=${AGENTO_MEMENTO_MODEL:-gpt-4o-mini}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    volumes:
+      - ./data:/data
+    command:
+      - agento-memento
+      - serve
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+      - --db
+      - /data/agento_memento.sqlite3
+      - --provider
+      - ${AGENTO_MEMENTO_PROVIDER:-heuristic}
+      - --model
+      - ${AGENTO_MEMENTO_MODEL:-gpt-4o-mini}

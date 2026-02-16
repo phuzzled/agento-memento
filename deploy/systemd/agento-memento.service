@@ -1,0 +1,17 @@
+[Unit]
+Description=Agento Memento API service
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/agento-memento
+Environment=AGENTO_MEMENTO_DB=/var/lib/agento-memento/agento_memento.sqlite3
+Environment=AGENTO_MEMENTO_PROVIDER=heuristic
+Environment=AGENTO_MEMENTO_MODEL=gpt-4o-mini
+ExecStart=/opt/agento-memento/.venv/bin/agento-memento serve --host 0.0.0.0 --port 8080 --db /var/lib/agento-memento/agento_memento.sqlite3 --provider heuristic --model gpt-4o-mini
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

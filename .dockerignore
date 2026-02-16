@@ -1,0 +1,10 @@
+.git
+.gitignore
+__pycache__
+.pycache
+.venv
+.env
+*.sqlite3
+dist
+build
+*.egg-info
